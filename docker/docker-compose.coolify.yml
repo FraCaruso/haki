@@ -1,0 +1,78 @@
+# Builds the server and the web app from this repository instead of pulling the
+# published images, for a deployment behind a reverse proxy that routes by
+# domain (Coolify, Dokploy and the like).
+#
+# - No host ports: the proxy reaches the frontend on its container port (80).
+# - Named volumes, no container names: several copies (production, qa) can run
+#   on one host.
+# - Required values fail the deploy when missing instead of starting unsafe.
+#
+# Point the domain at the `sparkyfitness-frontend` service, port 80.
+services:
+  sparkyfitness-db:
+    image: postgres:18.3-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: ${SPARKY_FITNESS_DB_NAME:-sparkyfitness_db}
+      POSTGRES_USER: ${SPARKY_FITNESS_DB_USER:-sparky}
+      POSTGRES_PASSWORD: ${SPARKY_FITNESS_DB_PASSWORD:?}
+    volumes:
+      - sparkyfitness-db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  sparkyfitness-server:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+    restart: always
+    stop_grace_period: 20s
+    environment:
+      SPARKY_FITNESS_DB_HOST: sparkyfitness-db
+      SPARKY_FITNESS_DB_PORT: 5432
+      SPARKY_FITNESS_DB_NAME: ${SPARKY_FITNESS_DB_NAME:-sparkyfitness_db}
+      SPARKY_FITNESS_DB_USER: ${SPARKY_FITNESS_DB_USER:-sparky}
+      SPARKY_FITNESS_DB_PASSWORD: ${SPARKY_FITNESS_DB_PASSWORD:?}
+      SPARKY_FITNESS_APP_DB_USER: ${SPARKY_FITNESS_APP_DB_USER:-sparky_app}
+      SPARKY_FITNESS_APP_DB_PASSWORD: ${SPARKY_FITNESS_APP_DB_PASSWORD:?}
+      SPARKY_FITNESS_FRONTEND_URL: ${SPARKY_FITNESS_FRONTEND_URL:?}
+      SPARKY_FITNESS_API_ENCRYPTION_KEY: ${SPARKY_FITNESS_API_ENCRYPTION_KEY:?}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?}
+      NODE_ENV: production
+      TZ: ${TZ:-Etc/UTC}
+      SPARKY_FITNESS_LOG_LEVEL: ${SPARKY_FITNESS_LOG_LEVEL:-ERROR}
+      SPARKY_FITNESS_SERVER_PORT: 3010
+      SPARKY_FITNESS_DISABLE_SIGNUP: ${SPARKY_FITNESS_DISABLE_SIGNUP:-false}
+      SPARKY_FITNESS_ADMIN_EMAIL: ${SPARKY_FITNESS_ADMIN_EMAIL:-}
+      SPARKY_FITNESS_EXTRA_TRUSTED_ORIGINS: ${SPARKY_FITNESS_EXTRA_TRUSTED_ORIGINS:-}
+      SPARKY_FITNESS_TRUSTED_PROXY_HOPS: ${SPARKY_FITNESS_TRUSTED_PROXY_HOPS:-}
+    depends_on:
+      sparkyfitness-db:
+        condition: service_healthy
+    volumes:
+      - sparkyfitness-backup:/app/SparkyFitnessServer/backup
+      - sparkyfitness-uploads:/app/SparkyFitnessServer/uploads
+
+  sparkyfitness-frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    restart: always
+    environment:
+      SPARKY_FITNESS_FRONTEND_URL: ${SPARKY_FITNESS_FRONTEND_URL:?}
+      SPARKY_FITNESS_SERVER_HOST: sparkyfitness-server
+      SPARKY_FITNESS_SERVER_PORT: 3010
+      NGINX_RATE_LIMIT: ${NGINX_RATE_LIMIT:-5r/s}
+    expose:
+      - "80"
+    depends_on:
+      - sparkyfitness-server
+
+volumes:
+  sparkyfitness-db:
+  sparkyfitness-backup:
+  sparkyfitness-uploads:
