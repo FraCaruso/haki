@@ -7186,6 +7186,15 @@
     "sleepHypnogram2": "Sleep Hypnogram - {{date}}"
   },
   "workoutReport": {
+    "changeTime": {
+      "title": "Changeover time",
+      "total_one": "{{time}} over {{count}} change",
+      "total_other": "{{time}} over {{count}} changes",
+      "work": "Under load",
+      "change": "Changeover",
+      "plannedRest": "planned rest {{time}}",
+      "approximate": "≈ includes the first set of the next exercise, because that set has no start time."
+    },
     "workoutStats": "Workout Stats",
     "sport": "Sport",
     "estDuration": "Est. Duration",

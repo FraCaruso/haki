@@ -362,6 +362,7 @@ export * from './utils/machineWeightStack.ts';
 export * from './utils/machineWeightStackDraft.ts';
 export * from './utils/textLinks.ts';
 export * from './utils/workoutText.ts';
+export * from './utils/workoutChangeTime.ts';
 export * from './utils/muscleBodyMap.ts';
 export * from './utils/workoutHeartRateSeries.ts';
 export * from './utils/activityStreams.ts';

@@ -2949,6 +2949,15 @@
     "highDebt": "Deficit Alto"
   },
   "workoutReport": {
+    "changeTime": {
+      "title": "Tempo di cambio",
+      "total_one": "{{time}} in {{count}} cambio",
+      "total_other": "{{time}} in {{count}} cambi",
+      "work": "Sotto carico",
+      "change": "Cambio",
+      "plannedRest": "recupero previsto {{time}}",
+      "approximate": "≈ comprende la prima serie dell'esercizio successivo, perché quella serie non ha un orario di inizio."
+    },
     "workoutStats": "Statistiche di allenamento",
     "sport": "Sport",
     "estDuration": "Durata stimata",
