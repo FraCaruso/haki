@@ -9,6 +9,7 @@ import {
   svgClassToSchemaName,
   type ExerciseEntryResponse,
   volumeMultiplier,
+  computeWorkoutChangeTime,
 } from '@workspace/shared';
 import { localizeMuscle } from '@/utils/exerciseTaxonomy';
 import './WorkoutSessionBodyMap.css';
@@ -162,6 +163,36 @@ export const WorkoutSessionBreakdown = ({
     return items;
   }, [sessionExercises]);
 
+  // Changeover time between exercises, from the set timestamps (null when the
+  // session has a single exercise or its sets carry no times).
+  const changeTime = useMemo(
+    () =>
+      computeWorkoutChangeTime(
+        sessionExercises.map((entry, index) => {
+          const snapshot = entry?.exercise_snapshot as
+            Record<string, unknown> | undefined;
+          return {
+            key: String(entry?.['id'] ?? index),
+            name: formatExerciseName(
+              (snapshot?.['name'] as string) || 'Exercise'
+            ),
+            superset_group: entry?.['superset_group'] as
+              number | null | undefined,
+            sets:
+              (entry?.['sets'] as
+                | Array<{
+                    completed_at?: string | null;
+                    started_at?: string | null;
+                    duration?: number | null;
+                    rest_time?: number | null;
+                  }>
+                | undefined) ?? [],
+          };
+        })
+      ),
+    [sessionExercises]
+  );
+
   const groupedExercises = useMemo<GroupedExercise[]>(() => {
     const map = new Map<string, GroupedExercise>();
 
@@ -285,8 +316,104 @@ export const WorkoutSessionBreakdown = ({
     return formatWeight(kg, weightUnit as WeightUnit);
   };
 
+  const formatClock = (totalSecs: number) => {
+    const mins = Math.floor(totalSecs / 60);
+    const secs = Math.round(totalSecs % 60);
+    return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+  };
+
   return (
     <div className="workout-session-breakdown border rounded-xl p-4 sm:p-6 bg-card text-card-foreground shadow-sm mb-8 space-y-6">
+      {changeTime && (
+        <section
+          className="space-y-3"
+          aria-labelledby="workout-change-time-title"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h3
+              id="workout-change-time-title"
+              className="text-sm font-semibold"
+            >
+              {t('workoutReport.changeTime.title', 'Changeover time')}
+            </h3>
+            <span className="text-sm tabular-nums text-muted-foreground">
+              {t(
+                'workoutReport.changeTime.total',
+                '{{time}} over {{count}} changes',
+                {
+                  time: formatClock(changeTime.totalChangeSeconds),
+                  count: changeTime.changes.length,
+                }
+              )}
+            </span>
+          </div>
+          <div className="grid grid-cols-3 gap-px overflow-hidden rounded-md border border-border/60 bg-border text-center">
+            <div className="bg-background px-2 py-2">
+              <div className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                {t('workoutReport.changeTime.work', 'Under load')}
+              </div>
+              <div className="mt-0.5 text-sm font-medium tabular-nums">
+                {changeTime.workSeconds == null
+                  ? '--'
+                  : formatClock(changeTime.workSeconds)}
+              </div>
+            </div>
+            <div className="bg-background px-2 py-2">
+              <div className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                {t('workoutReport.rest', 'Rest')}
+              </div>
+              <div className="mt-0.5 text-sm font-medium tabular-nums">
+                {formatClock(changeTime.restSeconds)}
+              </div>
+            </div>
+            <div className="bg-background px-2 py-2">
+              <div className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                {t('workoutReport.changeTime.change', 'Changeover')}
+              </div>
+              <div className="mt-0.5 text-sm font-medium tabular-nums">
+                {formatClock(changeTime.totalChangeSeconds)}
+              </div>
+            </div>
+          </div>
+          <ul className="divide-y divide-border/60 text-sm">
+            {changeTime.changes.map((change, index) => (
+              <li
+                key={`${change.fromKey}-${change.toKey}-${index}`}
+                className="flex items-center justify-between gap-3 py-2"
+              >
+                <span className="min-w-0 truncate">
+                  {change.fromName}
+                  <span className="mx-1.5 text-muted-foreground">→</span>
+                  {change.toName}
+                </span>
+                <span className="shrink-0 text-right tabular-nums">
+                  <span className="font-medium">
+                    {change.exact ? '' : '≈ '}
+                    {formatClock(change.seconds)}
+                  </span>
+                  {change.plannedRestSeconds > 0 && (
+                    <span className="ml-2 text-xs text-muted-foreground">
+                      {t(
+                        'workoutReport.changeTime.plannedRest',
+                        'planned rest {{time}}',
+                        { time: formatClock(change.plannedRestSeconds) }
+                      )}
+                    </span>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+          {changeTime.changes.some((change) => !change.exact) && (
+            <p className="text-xs text-muted-foreground">
+              {t(
+                'workoutReport.changeTime.approximate',
+                '≈ includes the first set of the next exercise, because that set has no start time.'
+              )}
+            </p>
+          )}
+        </section>
+      )}
       <div className="flex border-b border-border space-x-2 sm:space-x-4">
         <button
           className={`pb-3 px-4 text-sm font-semibold transition-colors border-b-2 ${
