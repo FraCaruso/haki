@@ -12,7 +12,7 @@ import {
 import { useAuth } from '@/hooks/useAuth';
 import { debug, info, error } from '@/utils/logging';
 import { format, parseISO, startOfDay } from 'date-fns';
-import { getDateLocale } from '@/utils/languageUtils';
+import { getBrowserLanguage, getDateLocale } from '@/utils/languageUtils';
 import { normalizeTimeFormat } from '@/utils/timeFormatters';
 import {
   type CarbDisplayBasis,
@@ -436,7 +436,7 @@ export const PreferencesProvider: React.FC<{ children: React.ReactNode }> = ({
   const [waterDisplayUnit, setWaterDisplayUnitState] = useState<
     'ml' | 'oz' | 'liter'
   >('ml');
-  const [language, setLanguageState] = useState<string>('en');
+  const [language, setLanguageState] = useState<string>(getBrowserLanguage);
   const [bmrAlgorithm, setBmrAlgorithmState] = useState<BmrAlgorithm>(
     BmrAlgorithm.MIFFLIN_ST_JEOR
   );
@@ -843,7 +843,7 @@ export const PreferencesProvider: React.FC<{ children: React.ReactNode }> = ({
         timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
         item_display_limit: 10,
         water_display_unit: waterDisplayUnit,
-        language: 'en',
+        language: getBrowserLanguage(),
         calorie_goal_adjustment_mode: 'dynamic' as const,
         energy_unit: 'kcal' as const,
         calorie_burn_dedup_mode: 'off' as const,

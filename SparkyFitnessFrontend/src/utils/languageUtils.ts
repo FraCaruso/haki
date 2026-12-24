@@ -206,6 +206,31 @@ export const getSupportedLanguages = (): string[] =>
     ? __AVAILABLE_LOCALES__
     : Object.keys(languageDisplayNames);
 
+/**
+ * The language to start in before a preference is saved: the first browser
+ * language the app is translated into, or English.
+ */
+export const getBrowserLanguage = (): string => {
+  const supported = getSupportedLanguages();
+  const wanted =
+    typeof navigator === 'undefined'
+      ? []
+      : navigator.languages?.length
+        ? navigator.languages
+        : [navigator.language];
+  for (const tag of wanted) {
+    if (!tag) continue;
+    const exact = supported.find(
+      (code) => code.toLowerCase() === tag.toLowerCase()
+    );
+    if (exact) return exact;
+    const base = tag.split('-')[0]?.toLowerCase();
+    const byBase = supported.find((code) => code.toLowerCase() === base);
+    if (byBase) return byBase;
+  }
+  return 'en';
+};
+
 export const getLanguageDisplayName = (langCode: string): string =>
   languageDisplayNames[langCode] ??
   resolveIntlLanguageName(langCode, langCode) ??

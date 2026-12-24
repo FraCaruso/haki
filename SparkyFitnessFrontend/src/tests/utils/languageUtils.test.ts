@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import {
+  getBrowserLanguage,
   getDateLocale,
   getLanguageDisplayName,
   getSupportedLanguages,
@@ -78,5 +79,36 @@ describe('language menu', () => {
     expect(matchesLanguageQuery('guz', 'gusii')).toBe(true);
     expect(matchesLanguageQuery('hr', 'croatian')).toBe(true);
     expect(matchesLanguageQuery('sr', 'serbian')).toBe(true);
+  });
+});
+
+describe('getBrowserLanguage', () => {
+  const setLanguages = (languages: string[]) => {
+    Object.defineProperty(window.navigator, 'languages', {
+      value: languages,
+      configurable: true,
+    });
+  };
+
+  afterEach(() => setLanguages(['en-US', 'en']));
+
+  it('picks a translated language from a regional browser tag', () => {
+    setLanguages(['it-IT', 'en']);
+    expect(getBrowserLanguage()).toBe('it');
+  });
+
+  it('prefers an exact match over the base language', () => {
+    setLanguages(['pt-BR']);
+    expect(getBrowserLanguage()).toBe('pt-BR');
+  });
+
+  it('skips languages the app is not translated into', () => {
+    setLanguages(['xx-XX', 'de-AT']);
+    expect(getBrowserLanguage()).toBe('de');
+  });
+
+  it('falls back to English when nothing matches', () => {
+    setLanguages(['xx']);
+    expect(getBrowserLanguage()).toBe('en');
   });
 });

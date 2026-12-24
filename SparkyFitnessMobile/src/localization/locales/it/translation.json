@@ -301,8 +301,10 @@
       "fasting": "Digiuno",
       "ongoingWorkout": "Allenamento in corso",
       "hydration": "Promemoria idratazione",
+      "fueling": "Promemoria di integrazione",
       "moodCheckin": "Check-in dell'umore",
       "oralCare": "Promemoria lavaggio denti",
+      "routines": "Promemoria delle routine",
       "mindfulness": "Timer di meditazione",
       "challenges": "Sfide",
       "coaches": "Coach",
@@ -310,6 +312,7 @@
     },
     "actions": {
       "completeSet": "Completa serie",
+      "logFuel": "Registra",
       "logAsTaken": "Segna come preso",
       "skip": "Salta",
       "logAllAsTaken": "Segna tutti come assunti",
@@ -319,7 +322,8 @@
       "logBrushing": "Registra lavaggio denti",
       "openCheckin": "Check-in",
       "endFast": "Termina digiuno",
-      "openCoach": "Apri coach"
+      "openCoach": "Apri coach",
+      "markDone": "Fatto"
     },
     "permission": {
       "notificationsOff": "Notifiche disattivate",
@@ -360,9 +364,21 @@
       "title": "È ora di idratarti 💧",
       "body": "Non registri acqua da un po'."
     },
+    "fueling": {
+      "title": "È ora di integrare ⚡",
+      "body": "Assumi {{grams}} g di carboidrati."
+    },
+    "fuelingDrink": {
+      "title": "È ora di bere 💧",
+      "body": "Bevi qualcosa, circa {{ml}} ml."
+    },
     "oralCare": {
       "title": "È ora di lavarti i denti",
       "body": "Due minuti per i tuoi denti, poi registralo."
+    },
+    "routine": {
+      "title": "Promemoria routine",
+      "body": "È ora di {{name}}"
     },
     "brushingTimer": {
       "title": "Lavaggio denti completato",
@@ -576,7 +592,15 @@
       "amrapBonusReps": "Bonus AMRAP a ripetizioni",
       "amrapBonusMultiplier": "Multiplo dell'incremento",
       "optionOff": "No",
-      "failureHint": "Una sessione fallita mantiene il peso; quando le sessioni fallite consecutive superano quelle consentite, la successiva scende della % di scarico (10% se vuota). Un'ultima serie AMRAP (o a cedimento) che raggiunge le ripetizioni bonus moltiplica il prossimo aumento (2× se vuoto)."
+      "failureHint": "Una sessione fallita mantiene il peso; quando le sessioni fallite consecutive superano quelle consentite, la successiva scende della % di scarico (10% se vuota). Un'ultima serie AMRAP (o a cedimento) che raggiunge le ripetizioni bonus moltiplica il prossimo aumento (2× se vuoto).",
+      "doubleSummary": "Doppia · {{min}}–{{max}} ripetizioni · +{{value}} {{unit}}",
+      "modeDouble": "Doppia",
+      "repRange": "Intervallo di ripetizioni / serie",
+      "repRangeMin": "Minimo dell'intervallo",
+      "repRangeMax": "Massimo dell'intervallo",
+      "repStep": "Incremento ripetizioni / sessione",
+      "repStepHint": "Le ripetizioni salgono al massimo fino al limite superiore dell'intervallo. RPE e RIR vengono salvati per i tuoi report ma non modificano questi suggerimenti.",
+      "failureHintDouble": "Mancata: una serie sotto il minimo, oppure non più ripetizioni dell'ultima volta con questo peso. Dopo più sessioni mancate di fila di quelle consentite, la sessione successiva scende della % di scarico (5% se vuoto) e le ripetizioni continuano a salire. Un'ultima serie AMRAP (o a cedimento) che raggiunge le ripetizioni bonus moltiplica l'incremento successivo (2× se vuoto)."
     },
     "now": {
       "label": "Ora",
@@ -815,6 +839,9 @@
     "exercise": "Esercizio",
     "measurements": "Misurazioni",
     "scanFood": "Scansiona un alimento",
+    "describeMeal": "Descrivi pasto",
+    "describeMealHint": "Scrivi o detta",
+    "describeShort": "Descrivi",
     "workout": "Allenamento",
     "liveSets": "Serie e ripetizioni in diretta",
     "activity": "Attività",
@@ -953,6 +980,8 @@
       "workoutPlansSubtitle": "Pianifica gli allenamenti nella settimana",
       "reports": "Report",
       "reportsSubtitle": "Andamento di nutrizione, sonno, umore ed esercizio",
+      "fuelingPlan": "Piano di integrazione",
+      "fuelingPlanSubtitle": "Carboidrati e promemoria per corse lunghe e gare",
       "runPrograms": "Programmi di allenamento",
       "runProgramsSubtitle": "Piani di corsa e camminata, dai 5 km per principianti alla maratona",
       "runProgramsActive": "{{name}} · {{progress}}",
@@ -1012,6 +1041,7 @@
     "heartRateReport": "Frequenza cardiaca",
     "runSummary": "Attività salvata",
     "runPrograms": "Programmi di allenamento",
+    "fuelingPlan": "Piano di integrazione",
     "personalRecords": "Record personali",
     "watchRunLive": "Sul tuo orologio",
     "watchRunLiveRun": "Corsa sul tuo orologio",
@@ -1706,6 +1736,8 @@
     "labResultsSubtitle": "Mostra i tuoi ultimi risultati di laboratorio e quali sono fuori intervallo",
     "oralCare": "Igiene orale",
     "oralCareSubtitle": "Mostra lo spazzolamento rispetto al tuo obiettivo e la tua serie di giorni",
+    "routines": "Routine",
+    "routinesSubtitle": "Mostra le routine di oggi da spuntare, con le relative streak",
     "challenges": "Sfide",
     "challengesSubtitle": "Mostra la tua posizione nelle sfide a cui partecipi"
   },
@@ -1790,6 +1822,9 @@
     "oralCareReminderTimeAccessibility": "Promemoria lavaggio denti {{number}}, {{time}}",
     "oralCareRemoveReminder": "Rimuovi promemoria lavaggio denti {{number}}",
     "oralCareAddReminder": "Aggiungi promemoria",
+    "routines": "Routine",
+    "routineReminders": "Promemoria delle routine",
+    "routineRemindersSubtitle": "Un promemoria agli orari programmati di ogni routine",
     "challengeWeek": "Leader della settimana",
     "challengeWeekSubtitle": "L'ultima sera di ogni settimana di sfida: chi è in testa in ogni sfida settimanale a cui partecipi",
     "challenges": "Sfide",
@@ -2196,6 +2231,7 @@
       "labelNoMatchMessage": "Non è stato possibile leggere nessun valore da quella foto. Inquadra da vicino il pannello Supplement Facts oppure inserisci l'etichetta a mano.",
       "labelFailed": "Impossibile leggere l'etichetta. Verifica che sia configurato un provider IA e riprova.",
       "labelReadOnDevice": "Etichetta letta su questo iPhone",
+      "labelReadOnThisDevice": "Etichetta letta su questo dispositivo",
       "labelReadByServer": "Etichetta letta dall'IA del server",
       "noMatchTitle": "Nessun risultato",
       "noMatchMessage": "Nessun integratore trovato per questo codice a barre. Puoi inserire l'etichetta a mano.",
@@ -3402,7 +3438,8 @@
       "timeout": "Richiesta scaduta. Controlla la connessione al server.",
       "restartApp": "Impossibile aprire la galleria. Riavvia l'app.",
       "offlineBarcode": "Nessuna connessione. Questo codice a barre non è tra gli alimenti salvati sul tuo telefono.",
-      "retryOnDevice": "Questo iPhone non è riuscito a leggere l'etichetta."
+      "retryOnDevice": "Questo iPhone non è riuscito a leggere l'etichetta.",
+      "retryOnThisDevice": "Questo dispositivo non è riuscito a leggere l'etichetta."
     },
     "permission": {
       "camera": "Abbiamo bisogno del tuo permesso per mostrare la fotocamera",
@@ -3472,13 +3509,15 @@
       "toggleArScale": "Attiva/disattiva la scala AR del tavolo"
     },
     "labelReadOnDevice": "Etichetta letta su questo iPhone",
+    "labelReadOnThisDevice": "Etichetta letta su questo dispositivo",
     "labelReadByServer": "Etichetta letta dall'IA del server",
     "camera": {
       "unavailable": "Fotocamera non disponibile",
       "restartHelp": "Riavvia la fotocamera per riprovare."
     },
     "retryWithServer": "Leggi di nuovo con l'IA del server",
-    "retryOnDevice": "Leggi di nuovo su questo iPhone"
+    "retryOnDevice": "Leggi di nuovo su questo iPhone",
+    "retryOnThisDevice": "Rileggi su questo dispositivo"
   },
   "cycleToday": {
     "menstrualFlow": "Flusso mestruale",
@@ -4843,6 +4882,20 @@
       "otherEquipmentHeading": "Altra attrezzatura"
     }
   },
+  "foodDescribe": {
+    "blockedTitle": "Impossibile stimare questo pasto",
+    "blockedMessage": "Il provider IA ha rifiutato questa descrizione. Riformulala e riprova.",
+    "title": "Descrivi pasto",
+    "cancel": "Annulla",
+    "estimate": "Stima",
+    "estimating": "Stima del pasto in corso…",
+    "descriptionLabel": "Cosa hai mangiato?",
+    "descriptionHint": "es. ½ petto di pollo alla griglia, una manciata di verdure a foglia, una fetta di cheddar",
+    "inputLabel": "Descrizione del pasto",
+    "placeholder": "Scrivi o detta il tuo pasto…",
+    "dictate": "Detta il pasto",
+    "descriptionTooLong": "Descrizione troppo lunga"
+  },
   "foodSearch": {
     "menu": {
       "newFood": "Nuovo alimento",
@@ -4865,7 +4918,8 @@
       "providerExpand_one": "{{provider}}, {{count}} risultato, tocca per {{action}}",
       "providerExpand_many": "{{provider}}, {{count}} risultati, tocca per {{action}}",
       "providerExpand_other": "{{provider}}, {{count}} risultati, tocca per {{action}}",
-      "providerChange": "Provider {{provider}}, tocca per cambiare"
+      "providerChange": "Provider {{provider}}, tocca per cambiare",
+      "describeMeal": "Descrivi pasto"
     },
     "errors": {
       "detailsUnavailable": "Dettagli non disponibili",
@@ -5565,6 +5619,15 @@
       "body": "Questa azione elimina definitivamente la cronologia della chat con Sparky. Non puoi annullarla.",
       "cancel": "Annulla",
       "clear": "Cancella"
+    },
+    "mealEstimate": {
+      "title": "Stima del pasto",
+      "untitled": "Pasto",
+      "totals": "{{energy}} · P {{protein}} g · C {{carbs}} g · G {{fat}} g",
+      "itemAmount": "{{grams}} g · {{energy}}",
+      "more_one": "+{{count}} altro",
+      "more_other": "+{{count}} altri",
+      "review": "Controlla e registra"
     }
   },
   "foodImagePicker": {
@@ -7959,6 +8022,10 @@
       "title": "Igiene orale",
       "description": "Registra spazzolino, filo interdentale e il resto, con un obiettivo giornaliero e una serie di giorni consecutivi. Quando è disattivato, i promemoria per lavarsi i denti si fermano e riprendono quando lo riattivi."
     },
+    "routines": {
+      "title": "Routine",
+      "description": "Abitudini programmate da spuntare, come lavarsi i denti o la skincare, con promemoria e streak. Quando è disattivata, i promemoria delle routine si interrompono e riprendono quando la riattivi."
+    },
     "fasting": {
       "title": "Digiuno",
       "description": "Cronometra i tuoi digiuni, con un obiettivo, uno storico e un report. Quando è disattivato, gli avvisi per l'obiettivo si fermano e riprendono quando lo riattivi; un digiuno già in corso continua."
@@ -8258,7 +8325,16 @@
     "copying": "Copia in corso...",
     "success": "Copiato da ieri",
     "failed": "Copia da ieri non riuscita",
-    "loadError": "Impossibile caricare i pasti di ieri."
+    "preferenceError": "Impossibile caricare la preferenza di copia salvata.",
+    "loadError": "Impossibile caricare i pasti di ieri.",
+    "changePreference": "Cambia preferenza",
+    "askAgain": "Chiedi di nuovo quando copi da ieri",
+    "future": "Le modifiche valgono solo per le copie future.",
+    "nowHint": "Tutti gli alimenti copiati useranno l'ora attuale.",
+    "originalHint": "Ogni alimento manterrà il suo orario originale.",
+    "remember": "Non chiedere più su questo dispositivo",
+    "resetHint": "Tocca “Cambia preferenza” dopo aver copiato per ricevere di nuovo la richiesta.",
+    "useCurrentTime": "Imposta l'orario del pasto sull'ora attuale"
   },
   "guidedCheckIn": {
     "stepOfTotal": "Check-in: passaggio {{step}} di {{total}}",
@@ -9131,6 +9207,40 @@
       "fromTypical_other": "Stimato dalle tue ultime {{formattedCount}} corse, quindi meno preciso. Una corsa intensa di almeno 3 km lo migliora.",
       "fromTest": "Impostato dal tuo ultimo test di forma. Il passo soglia è circa {{pace}} {{unit}}."
     },
+    "runPower": {
+      "title": "Potenza di corsa",
+      "watts": "{{value}} W",
+      "percent": "{{value}}%",
+      "average": "Media",
+      "max": "Max",
+      "normalized": "Normalizzata",
+      "variability": "Indice di variabilità",
+      "decoupling": "Deriva potenza/frequenza cardiaca",
+      "zones": "Zone di potenza",
+      "zoneFrom": "da {{value}} W",
+      "zonesBasis": "Zone calcolate su una potenza critica di {{value}} W, stimata come il 95% dei migliori 20 minuti di questa corsa. Una corsa facile la sottostima, quindi leggi le zone a partire da uno sforzo intenso.",
+      "zonesBasisSet": "Zone calcolate sulla tua potenza critica di {{value}} W.",
+      "saveFailed": "Impossibile salvare la potenza critica.",
+      "criticalPower": "Potenza critica",
+      "criticalPowerPlaceholder": "Watt, da {{min}} a {{max}}",
+      "useEstimate": "Usa la stima",
+      "changeCriticalPower": "Modifica la mia potenza critica",
+      "setCriticalPower": "Imposta la mia potenza critica"
+    },
+    "runDynamics": {
+      "title": "Dinamiche di corsa",
+      "ms": "{{value}} ms",
+      "mm": "{{value}} mm",
+      "cm": "{{value}} cm",
+      "signedPercent": "{{value}}%",
+      "groundContact": "Tempo di contatto con il suolo",
+      "verticalOscillation": "Oscillazione verticale",
+      "strideLength": "Lunghezza del passo",
+      "verticalRatio": "Rapporto verticale",
+      "groundContactDrift": "Variazione del contatto con il suolo, dall'inizio alla fine",
+      "groundContactChart": "Tempo di contatto con il suolo (ms)",
+      "note": "Un rapporto verticale più basso significa che una parte minore di ogni passo va verso l'alto anziché in avanti. Un tempo di contatto con il suolo che aumenta durante una corsa lunga è segno di affaticamento."
+    },
     "volume": {
       "title": "Volume muscolare settimanale",
       "subtitle": "Serie intense per muscolo rispetto a {{min}}–{{max}} a settimana. Una serie vale 1 per i muscoli principali e 0,5 per quelli di supporto; riscaldamento e serie registrate come facili sono esclusi.",
@@ -9193,7 +9303,12 @@
     "deleteTitle": "Elimina categoria",
     "deleteMessage": "Eliminare {{name}}? Le misurazioni registrate al suo interno non saranno più disponibili.",
     "deleteSuccess": "Categoria eliminata",
-    "deleteFailed": "Impossibile eliminare la categoria"
+    "deleteFailed": "Impossibile eliminare la categoria",
+    "routineLabel": "Routine",
+    "routineEveryDay": "Ogni giorno",
+    "routineSpecificDays": "Giorni specifici",
+    "routineEveryNDays": "Ogni {{days}} giorni",
+    "routineReminders": "Orari dei promemoria: {{times}}"
   },
   "customCategoryEdit": {
     "createTitle": "Aggiungi categoria",
@@ -9211,6 +9326,33 @@
     "dataType": "Tipo di dati",
     "dataTypeNumeric": "Numerico",
     "dataTypeText": "Testo",
+    "dataTypeBoolean": "Sì / No",
+    "routine": {
+      "sectionTitle": "Routine",
+      "showAsRoutine": "Mostra come routine",
+      "group": "Gruppo (facoltativo)",
+      "groupPlaceholder": "es. Cura personale",
+      "notes": "Note (facoltativo)",
+      "notesPlaceholder": "Qualcosa da ricordare su questa routine",
+      "schedule": "Pianificazione",
+      "scheduleDaily": "Ogni giorno",
+      "scheduleSpecificDays": "Giorni specifici",
+      "scheduleEveryNDays": "Ogni N giorni",
+      "daysHint": "Scegli i giorni in cui è prevista.",
+      "intervalDays": "Ogni quanti giorni?",
+      "duplicateReminder": "Questo orario di promemoria è già impostato",
+      "startDate": "Data di inizio (AAAA-MM-GG)",
+      "reminders": "Orari dei promemoria (facoltativo)",
+      "remindersHint": "I promemoria vengono inviati dall'app mobile, fino a 3 al giorno.",
+      "removeReminder": "Rimuovi promemoria {{number}}",
+      "addReminder": "Aggiungi promemoria",
+      "errors": {
+        "title": "Controlla la routine",
+        "days": "Scegli almeno un giorno della settimana.",
+        "interval": "Inserisci un numero di giorni da 1 a 365.",
+        "startDate": "Inserisci la data di inizio nel formato AAAA-MM-GG."
+      }
+    },
     "frequency": "Frequenza",
     "frequencyAll": "Tutte (voci illimitate)",
     "frequencyDaily": "Giornaliera (una al giorno)",
@@ -9246,11 +9388,26 @@
     },
     "onDevice": {
       "title": "Sul dispositivo (Apple Intelligence)",
+      "androidTitle": "Sul dispositivo (Gemini Nano)",
       "description": "Queste funzioni girano su questo telefono. Tutto ciò che il modello sul dispositivo non riesce a gestire passa al provider del server.",
+      "checking": "Verifica della disponibilità dell'IA sul dispositivo…",
       "unavailable": "Non disponibile su questo dispositivo. Richiede iOS 27 o successivo con Apple Intelligence attivo e pronto.",
+      "androidUnavailable": "Non disponibile su questo dispositivo. Serve un dispositivo Android supportato con Android AICore e Gemini Nano.",
       "labelScan": {
         "title": "Scansiona etichette sul dispositivo",
-        "description": "Leggi le etichette nutrizionali con Apple Intelligence su questo dispositivo. Se non riesce a leggerne una, viene usato il provider AI del server."
+        "description": "Leggi le etichette nutrizionali con Apple Intelligence su questo dispositivo. Se non riesce a leggerne una, viene usato il provider AI del server.",
+        "androidDescription": "Leggi le etichette nutrizionali con Gemini Nano su questo dispositivo. Se non riesce a leggere un'etichetta, viene usato il provider IA del server."
+      },
+      "downloadable": {
+        "title": "Download del modello necessario",
+        "description": "Scarica Gemini Nano per leggere le etichette nutrizionali e degli integratori su questo dispositivo. Finché non è pronto, le scansioni delle etichette usano il provider IA del server.",
+        "action": "Scarica modello"
+      },
+      "downloading": {
+        "title": "Download di Gemini Nano…",
+        "progress": "{{percent}}% ({{downloadedMb}} / {{totalMb}} MB)",
+        "indeterminate": "Download del modello sul dispositivo in corso. Le scansioni delle etichette useranno il provider IA del server fino al termine.",
+        "action": "Download in corso…"
       }
     }
   },
@@ -9541,6 +9698,82 @@
     "heatmapA11y": "Mappa di calore dei giorni con un digiuno",
     "less": "Meno",
     "more": "Più"
+  },
+  "fuelingPlan": {
+    "title": "Piano di integrazione",
+    "description": "Pianifica i carboidrati per una corsa lunga o una gara e ricevi un promemoria per ogni porzione.",
+    "hours": "Ore",
+    "minutes": "Minuti",
+    "effort": "Sforzo (zona di frequenza cardiaca)",
+    "zoneOption": "Z{{zone}}",
+    "experience": "Allenamento dell'intestino",
+    "experienceBeginner": "Principiante",
+    "experienceIntermediate": "Intermedio",
+    "experienceAdvanced": "Avanzato",
+    "carbsOverride": "I tuoi carboidrati (g/h)",
+    "portionOverride": "Porzione (g)",
+    "useDefault": "Predefinito",
+    "product": "Prodotto per l'integrazione",
+    "defaultProduct": "Gel energetico",
+    "chooseFood": "Scegli un alimento salvato",
+    "chooseFoodButton": "Scegli un alimento salvato",
+    "searchFoods": "Cerca tra i tuoi alimenti",
+    "foodsFailed": "Impossibile caricare i tuoi alimenti.",
+    "noFoods": "Nessun alimento trovato.",
+    "foodCarbs": "{{carbs}} g di carboidrati per {{size}} {{unit}}",
+    "foodNoCarbs": "Per questo alimento non sono indicati carboidrati.",
+    "foodLinked": "In uso {{name}}: {{carbs}} g di carboidrati per porzione.",
+    "clearFood": "Rimuovi",
+    "race": {
+      "title": "Gara: {{name}}",
+      "titleNoName": "La tua gara",
+      "when_one": "{{date}}, tra {{count}} giorno",
+      "when_other": "{{date}}, tra {{count}} giorni",
+      "notStarted": "La progressione inizia il {{date}}. Fino ad allora continua ad allenarti con {{current}} g/h.",
+      "ramping": "Questa settimana allenati con {{current}} g/h. L'obiettivo per la gara è {{target}} g/h.",
+      "holding": "Allenati con la quantità di gara, {{target}} g/h, fino al giorno della gara.",
+      "short": "Meno di tre settimane non bastano per arrivare gradualmente a {{target}} g/h. Resta su ciò che il tuo stomaco già tollera, oppure punta più in basso il giorno della gara.",
+      "week": "{{date}}: {{carbs}} g/h",
+      "use": "Pianifica questa corsa a {{carbs}} g/h"
+    },
+    "drink": {
+      "title": "Promemoria per bere",
+      "subtitle": "Un promemoria separato per bere durante la corsa. Quanto ti serve dipende dalla sudorazione e dal meteo, quindi imposta ciò che fa per te.",
+      "interval": "Ogni (min)",
+      "amount": "Ogni bevuta (ml)",
+      "summary": "{{ml}} ml ogni {{interval}} min, {{perHour}} ml all'ora.",
+      "high": "Sono molti liquidi all'ora. Bere più di quanto perdi può essere dannoso.",
+      "running_one": "È programmato {{count}} promemoria per bere da {{ml}} ml.",
+      "running_other": "Sono programmati {{count}} promemoria per bere da {{ml}} ml."
+    },
+    "productHint": "Nome di ciò che porti con te, oppure scegli un alimento salvato. Il pulsante Registra su un promemoria lo aggiunge al diario come Spuntini.",
+    "logged": "Registrati {{grams}} g di carboidrati.",
+    "logFailed": "Impossibile registrare i carboidrati. Aggiungili al diario.",
+    "summary": "{{carbs}} g/h: assumi {{portion}} g ogni {{interval}} min",
+    "total": "Circa {{total}} g di carboidrati in totale.",
+    "defaultRange": "L'intervallo abituale per questa durata va da {{min}} a {{max}} g/h.",
+    "schedule": "Promemoria a {{times}} dalla partenza.",
+    "notNeeded": "Le corse sotto un'ora di solito non richiedono integrazione. Inserisci i tuoi carboidrati all'ora per pianificarla comunque.",
+    "running": "Promemoria impostati",
+    "runningDetail_one": "È programmato {{count}} promemoria da {{portion}} g.",
+    "runningDetail_other": "Sono programmati {{count}} promemoria da {{portion}} g.",
+    "stop": "Interrompi promemoria",
+    "startsIn": "Avvia promemoria",
+    "startNow": "Adesso",
+    "startIn15": "15 min",
+    "startIn30": "30 min",
+    "startIn60": "1 ora",
+    "start": "Imposta promemoria",
+    "restart": "Sostituisci promemoria",
+    "started": "Promemoria di integrazione impostati.",
+    "previousNotStopped": "Non è stato ancora possibile interrompere alcuni promemoria del piano precedente. Verrà fatto un nuovo tentativo la prossima volta.",
+    "nothingToSchedule": "Questo piano non ha più promemoria da programmare.",
+    "notPermitted": "Attiva le notifiche per ricevere i promemoria di integrazione.",
+    "startFailed": "Impossibile impostare i promemoria.",
+    "stopFailed": "Non è stato possibile interrompere alcuni promemoria. Verrà fatto un nuovo tentativo la prossima volta.",
+    "unstopped": "Non è stato possibile interrompere alcuni promemoria di un piano precedente.",
+    "stopAgain": "Riprova a interrompere",
+    "disclaimer": "Indicazioni generali, non un parere medico. Prova il tuo piano in allenamento prima del giorno della gara."
   },
   "warmupSettings": {
     "title": "Calcolatore di riscaldamento",
@@ -10711,6 +10944,7 @@
   },
   "runSummary": {
     "done": "Fine",
+    "waitingToUpload": "Salvata su questo telefono. I record personali e il resto dell'analisi compaiono dopo il caricamento.",
     "runSaved": "Corsa salvata",
     "walkSaved": "Camminata salvata",
     "rideSaved": "Uscita in bici salvata",
@@ -12474,6 +12708,25 @@
     "eventsInView": "Eventi visibili",
     "noEventsInView": "Nessun evento con orario in questa finestra."
   },
+  "routines": {
+    "title": "Routine",
+    "doneCount": "{{done}} di {{total}} completate",
+    "nothingDue": "Niente in programma per oggi.",
+    "showNotDue_one": "Non in programma oggi ({{count}})",
+    "showNotDue_other": "Non in programma oggi ({{count}})",
+    "hideNotDue_one": "Nascondi non in programma oggi ({{count}})",
+    "hideNotDue_other": "Nascondi non in programma oggi ({{count}})",
+    "showNotes": "Mostra note",
+    "hideNotes": "Nascondi note",
+    "stateDone": "completata",
+    "stateNotDone": "non completata",
+    "toggleA11y": "{{name}}, {{state}}",
+    "streak_one": "🔥 {{count}} giorno",
+    "streak_other": "🔥 {{count}} giorni",
+    "errors": {
+      "save": "Impossibile salvare la routine."
+    }
+  },
   "oralCare": {
     "title": "Igiene orale",
     "loading": "Caricamento dell'igiene orale...",
@@ -12719,6 +12972,15 @@
     "diaryNothingSaved": "Niente di salvato per questo giorno",
     "finishedTitle": "Salvato su questo telefono",
     "finishedMessage": "Viene caricato quando il tuo server è raggiungibile.",
+    "runSavedTitle": "Salvata su questo telefono",
+    "runSavedMessage": "Verrà caricata quando il tuo server sarà raggiungibile.",
+    "runWaitingTitle": "In attesa di caricamento",
+    "runWaitingHint": "I dettagli saranno disponibili dopo il caricamento.",
+    "discardRun": {
+      "message": "Rimuovendo questa corsa la elimini definitivamente. Se ha già raggiunto il tuo server, viene eliminata anche lì.",
+      "notNow": "Già caricata",
+      "notNowHint": "Eliminala di nuovo per rimuoverla."
+    },
     "deleteSavedTitle": "Eliminato su questo telefono",
     "deleteSavedMessage": "Viene rimosso dal tuo server quando sarà raggiungibile.",
     "startedTitle": "Avviato offline",
@@ -12778,6 +13040,9 @@
     },
     "kind": {
       "workout": "Allenamento",
+      "run": "Corsa",
+      "watchRun": "Corsa sull'orologio",
+      "runFollowUp": "Dettagli della corsa",
       "food": "Voce alimentare",
       "water": "Bevanda",
       "other": "Modifica salvata"
@@ -12931,6 +13196,8 @@
       "weekday": "Si attiva il",
       "focusHabit": "Abitudine su cui concentrarsi",
       "noHabit": "Nessuna per ora",
+      "unavailableHabit": "Abitudine non più disponibile",
+      "pickHabit": "Scegli un'abitudine, altrimenti questo coach resta in silenzio. Le abitudini sono misurazioni personalizzate di tipo sì/no.",
       "openFeatures": "Apri Funzionalità"
     },
     "aboutMe": {
@@ -13073,6 +13340,7 @@
       "fiber_pct_of_goal": "Fibre (% dell'obiettivo)",
       "calories_pct_of_goal": "Calorie (% dell'obiettivo)",
       "water_pct_of_goal": "Acqua (% dell'obiettivo)",
+      "steps_pct_of_goal": "Passi (% dell'obiettivo)",
       "hours_since_strength": "Ore dall'ultimo allenamento di forza",
       "hours_since_hard_cardio": "Ore dall'ultimo cardio intenso",
       "sleep_minutes_vs_avg": "Sonno rispetto al tuo solito",
@@ -13085,6 +13353,8 @@
       "calorie_goal_hit_streak_days": "Giorni di fila in linea con l'obiettivo calorico",
       "stalled_lifts": "Sollevamenti che non progrediscono più",
       "mood_checkin_today": "Check-in dell'umore oggi (1 = sì)",
+      "mood_pct_of_avg": "Umore di oggi (% della tua media)",
+      "symptom_days_last_7": "Giorni con sintomi (ultimi 7 giorni)",
       "focus_habit_done_today": "Abitudine in primo piano completata oggi (1 = sì)",
       "focus_habit_streak_days": "Serie dell'abitudine principale",
       "cycle_phase": "Fase del ciclo",
@@ -14089,5 +14359,16 @@
       "xhigh": "Molto alto",
       "max": "Massimo"
     }
+  },
+  "weightPlateau": {
+    "title": "L'andamento del tuo peso si è stabilizzato",
+    "dismiss": "Ignora",
+    "summary_one": "L'andamento livellato del tuo peso è rimasto in un intervallo ristretto per {{count}} giorno ({{weighIns}} pesate).",
+    "summary_other": "L'andamento livellato del tuo peso è rimasto in un intervallo ristretto per {{count}} giorni ({{weighIns}} pesate).",
+    "intro": "È una cosa comune e prima o poi capita a quasi tutti. Alcuni aspetti a cui dare un'occhiata:",
+    "suggestionLogging": "Registrazione: controlla che la maggior parte di pasti, spuntini e bevande sia registrata, fine settimana compresi.",
+    "suggestionAdaptive": "TDEE adattivo: se il tuo obiettivo calorico è adattivo, potrebbe essere ancora in fase di adeguamento ai tuoi dati recenti.",
+    "suggestionNoise": "Acqua e oscillazioni della bilancia: sale, carboidrati, allenamento, sonno e ormoni possono nascondere un cambiamento per una o due settimane.",
+    "suggestionMaintenance": "Periodo di mantenimento: anche una fase pianificata a calorie di mantenimento è una scelta ragionevole."
   }
 }
